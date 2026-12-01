@@ -1,0 +1,19 @@
+# ESP-IDF build & component manager outputs
+build/
+managed_components/
+sdkconfig.old
+
+# IDE & language server caches
+.vscode/
+.clangd/
+.cache/
+
+# Nested unused folder
+AIBot/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

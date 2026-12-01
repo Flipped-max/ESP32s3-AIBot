@@ -1,0 +1,13 @@
+idf_component_register(
+    SRC_DIRS 
+            "."
+    INCLUDE_DIRS
+            "include"
+            "../../main"
+    REQUIRES
+            "BSP"
+            "lvgl__lvgl"
+            "espressif__esp_lvgl_port"
+            "esp_lcd"
+            "driver"
+)

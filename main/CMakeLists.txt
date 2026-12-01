@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS 
+        "main.c"
+        "app_fsm.c"
+    INCLUDE_DIRS 
+        "."
+    REQUIRES
+        "app_ui"
+        "BSP"
+        "audio_sr"
+        "wifi_manager")
