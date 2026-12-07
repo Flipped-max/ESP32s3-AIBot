@@ -31,5 +31,7 @@ void bsp_servo_move_smooth(float target_yaw, float target_pitch, uint32_t durati
 
 void bsp_servo_track_update(int16_t dx, int16_t dy);
 
+void bsp_servo_track_reset(void);
+
 void bsp_servo_play_action(servo_action_t action);
 

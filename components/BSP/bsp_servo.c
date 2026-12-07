@@ -113,6 +113,12 @@ void bsp_servo_track_update(int16_t dx, int16_t dy)
     }
 }
 
+void bsp_servo_track_reset(void)
+{
+    s_last_dx = 0.0f;
+    s_last_dy = 0.0f;
+}
+
 void bsp_servo_play_action(servo_action_t action)
 {
     s_cur_action = action;

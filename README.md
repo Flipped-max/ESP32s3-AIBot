@@ -8,7 +8,7 @@
 - **离线语音唤醒与 VAD 录音**：基于 `esp-sr`（AFE + WakeNet + VAD）实现本地唤醒词检测、1.2s 静音自动断句及最长 8s PSRAM 录音缓存。
 - **流式云端语音链路**：通过 HTTP POST 分块上传 16kHz PCM 至语音网关（串联 ASR / LLM / TTS），支持 TTS 16kHz PCM 流式边收边播。
 - **拟人化表情 UI**：基于 LVGL 8.3 驱动 240×296 SPI LCD，支持 `IDLE / LISTENING / THINKING / SPEAKING / HAPPY` 五种状态切换与自然眨眼动画。
-- **二自由度云台控制**：基于 LEDC（50Hz, 14-bit PWM）实现 Smoothstep S 型缓动插补、多段拟人动作编排，并预留带死区限幅的 PD 视觉追踪接口（`bsp_servo_track_update`）。
+- **二自由度云台控制与视觉追踪**：基于 LEDC（50Hz, 14-bit PWM）实现 Smoothstep S 型缓动插补、多段拟人动作编排，并通过 `vision_track` 组件监听 UDP `8888` 端口接收上位机人脸偏移量，在待机状态下驱动云台 PD 闭环追踪。
 
 ## 🔌 硬件引脚定义
 
@@ -32,6 +32,7 @@
 │   ├── audio_sr/           # ESP-SR 唤醒词检测与 VAD 录音状态机
 │   ├── cloud_ai/           # HTTP 流式音频上传与 TTS 边收边播
 │   ├── app_ui/             # LVGL 双目拟人表情与动画
+│   ├── vision_track/       # UDP 视觉追踪接收任务（监听 8888 端口联动云台）
 │   └── wifi_manager/       # Wi-Fi 连接管理
 ├── partitions.csv          # 自定义分区表
 └── sdkconfig               # ESP32-S3 (8MB PSRAM) 工程配置
@@ -39,7 +40,9 @@
 
 ## 🚀 快速开始
 
-1. **配置 Wi-Fi**：编辑 `main/app_config.h`，填入你的 `WiFi_CONFIG_SSID` 与 `WiFi_CONFIG_PASSWORD`。
+1. **配置 Wi-Fi 与上位机地址**：
+   - 编辑 `main/app_config.h`，填入你的 `WiFi_CONFIG_SSID` 与 `WiFi_CONFIG_PASSWORD`。
+   - 编辑 `main/main.c`，将 `CLOUD_AI_SERVER_URL` 修改为上位机实际局域网地址（例如 `http://192.168.1.100:8000/chat/audio`）。
 2. **编译与烧录**（需 ESP-IDF 环境）：
    ```bash
    idf.py set-target esp32s3

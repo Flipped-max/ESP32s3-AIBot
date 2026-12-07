@@ -8,4 +8,6 @@ idf_component_register(
         "app_ui"
         "BSP"
         "audio_sr"
-        "wifi_manager")
+        "wifi_manager"
+        "cloud_ai"
+        "vision_track")

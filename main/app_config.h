@@ -4,8 +4,8 @@
 #include "esp_err.h"
 
 /*===============WiFi基础配置*/
-#define WiFi_CONFIG_SSID     "YOUR_WIFI_SSID"
-#define WiFi_CONFIG_PASSWORD "YOUR_WIFI_PASSWORD"
+#define WiFi_CONFIG_SSID     "oneplus1"
+#define WiFi_CONFIG_PASSWORD "s1234567"
 
 
 
