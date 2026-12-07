@@ -34,7 +34,15 @@
 │   ├── app_ui/             # LVGL 双目拟人表情与动画
 │   ├── vision_track/       # UDP 视觉追踪接收任务（监听 8888 端口联动云台）
 │   └── wifi_manager/       # Wi-Fi 连接管理
-├── partitions.csv          # 自定义分区表
+├── esp32_cam/              # ESP32-CAM (OV2640) MJPEG 视频推流固件
+│   ├── main/               # 摄像头初始化、Wi-Fi 管理与 /video HTTP 流服务
+│   ├── CMakeLists.txt
+│   └── sdkconfig
+├── python_gateway/         # Python 上位机网关（OpenCV 人脸追踪 + STT/LLM/TTS）
+│   ├── bot_gateway.py      # FastAPI 语音网关 (/chat/audio) 与 UDP 视觉追踪服务
+│   ├── requirements.txt    # Python 依赖列表
+│   └── .env.example        # API Key 环境变量示例
+├── partitions.csv          # ESP32-S3 自定义分区表
 └── sdkconfig               # ESP32-S3 (8MB PSRAM) 工程配置
 ```
 

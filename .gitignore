@@ -1,7 +1,15 @@
 # ESP-IDF build & component manager outputs
 build/
 managed_components/
+esp32_cam/build/
+esp32_cam/managed_components/
 sdkconfig.old
+
+# Python environments & secrets
+__pycache__/
+*.pyc
+.venv*/
+.env
 
 # IDE & language server caches
 .vscode/
