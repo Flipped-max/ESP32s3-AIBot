@@ -2,6 +2,14 @@
 
 基于 **ESP32-S3 (N8R8)** 与 **ESP-IDF + FreeRTOS** 开发的桌面 AI 语音交互机器人，集成离线语音唤醒、流式云端语音对话、LVGL 双目拟人表情以及二自由度云台动作反馈。
 
+## 📸 实物与运行效果
+
+### 硬件实物连接图
+![硬件实物图](docs/images/hardware_demo.jpg)
+
+### 上位机联动运行截图
+![项目运行截图](docs/images/runtime_log.jpg)
+
 ## ✨ 核心特性
 
 - **双核任务架构**：Core 0 负责音频采集/唤醒检测与 HTTP 网络通信；Core 1 负责有限状态机（FSM）、LVGL 界面渲染与舵机插补控制。
